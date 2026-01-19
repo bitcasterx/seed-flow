@@ -1,0 +1,21 @@
+<?php
+
+declare(strict_types=1);
+
+namespace {{ namespace }};
+
+use Webed\SeedFlow\Seeders\SeedFlowSeeder;
+
+final class {{ class }} extends SeedFlowSeeder
+{
+    public function up(): void
+    {
+        //
+    }
+
+    public function down(): void
+    {
+        //
+    }
+}
+
