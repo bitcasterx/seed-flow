@@ -27,7 +27,7 @@ SeedFlow помогает строить разработку и тестиро�
 
 ```bash
 composer config repositories.seed-flow vcs git@github.com:bitcasterx/seed-flow.git
-composer require webed/seed-flow:*
+composer require webed/seed-flow:^1.0
 ```
 
 2) Создайте таблицу учета (обычная миграция Laravel)
