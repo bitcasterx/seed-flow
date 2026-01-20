@@ -1,0 +1,33 @@
+{
+  "name": "webed/seed-flow",
+  "description": "SeedFlow - manage seeders like migrations with environment support, rollback, and strict execution order.",
+  "type": "library",
+  "license": "MIT",
+  "authors": [
+    {
+      "name": "Yuri Ankudinov",
+      "email": "ay232@ya.ru"
+    }
+  ],
+  "require": {
+    "php": "^8.2",
+    "illuminate/console": "^8.0|^9.0|^10.0|^11.0|^12.0",
+    "illuminate/database": "^8.0|^9.0|^10.0|^11.0|^12.0",
+    "illuminate/support": "^8.0|^9.0|^10.0|^11.0|^12.0"
+  },
+  "autoload": {
+    "psr-4": {
+      "Webed\\SeedFlow\\": "src/"
+    }
+  },
+  "extra": {
+    "laravel": {
+      "providers": [
+        "Webed\\SeedFlow\\SeedFlowServiceProvider"
+      ]
+    }
+  },
+  "minimum-stability": "stable",
+  "prefer-stable": true
+}
+

@@ -17,7 +17,7 @@ final class SeedFlowRollbackCommand extends Command
 {
     use ResolvesSeedFlowEnv;
 
-    protected $signature = 'webed:seedflow:rollback {--steps=1 : Сколько сидеров откатить (по умолчанию 1)} {--env= : dev|test|stage|prod (по умолчанию APP_ENV)} {--force : Разрешить rollback если найдены сидеры другой среды}';
+    protected $signature = 'webed:seedflow:rollback {--steps=1 : Сколько сидеров откатить (по умолчанию 1)} {--env= : dev|test|stage|prod (по умолчанию APP_ENV)}';
 
     protected $description = 'Откатывает последние N SeedFlow-сидеров текущей среды.';
 
@@ -31,7 +31,7 @@ final class SeedFlowRollbackCommand extends Command
     public function handle(): int
     {
         if (! $this->processed->tableExists()) {
-            $this->error('Не найдена таблица учета: ' . ProcessedSeederRepository::TABLE . '. Выполните webed:seedflow:migrate');
+            $this->error('Не найдена таблица учета: ' . ProcessedSeederRepository::TABLE . '. Выполните php artisan migrate');
 
             return self::FAILURE;
         }
@@ -52,8 +52,10 @@ final class SeedFlowRollbackCommand extends Command
         }
 
         $otherCount = $this->processed->otherEnvsCount($env->value);
-        if ($otherCount > 0 && ! (bool) $this->option('force')) {
-            $this->error("В таблице найдены сидеры других сред ({$otherCount} шт). Для отката используйте --force");
+        if ($otherCount > 0) {
+            $this->error('Rollback возможен только внутри одной env.');
+            $this->error("В таблице учета найдены сидеры других сред: {$otherCount} шт.");
+            $this->error('Приведите таблицу webed_processed_seeders к одной среде и повторите rollback.');
 
             return self::FAILURE;
         }
